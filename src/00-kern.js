@@ -35,10 +35,15 @@
   const idOf = (uri) => uri.split(":").pop();
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const songKey = (t) => {
-    const title = (t.name || "").trim().toLowerCase();
-    // Versionszusätze am Ende abtrennen, aber reine Klammertitel behalten.
-    const base = title.replace(/(?:\s+-\s+.+|\s*\([^()]*\)|\s*\[[^[\]]*\])$/, "").trimEnd();
-    return `${base || title}|${(t.artists?.[0]?.name || "").toLowerCase()}`;
+    let title = (t.name || "").trim().toLowerCase();
+    const suffix = /(?:\s+-\s+.+|\s*\([^()]*\)|\s*\[[^[\]]*\])$/;
+    // Auch kombinierte Versionszusätze abtrennen, ohne den Titel zu leeren.
+    while (true) {
+      const base = title.replace(suffix, "").trimEnd();
+      if (!base || base === title) break;
+      title = base;
+    }
+    return `${title}|${(t.artists?.[0]?.name || "").toLowerCase()}`;
   };
 
   // bricht nach ms ab (Spotify antwortet direkt nach Änderungen manchmal sehr langsam)

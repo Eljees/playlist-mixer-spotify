@@ -66,9 +66,17 @@ test("Song-Schlüssel behalten Titelanfänge, Klammerwörter und Bindestriche", 
 test("Song-Schlüssel ignorieren Versionssuffixe, nicht den Künstler", async () => {
   const { songKey } = await loadPlanner();
   const key = (name, artist = "Test Artist") => songKey({ name, artists: [{ name: artist }] });
-  for (const title of ["Hello - Remastered 2011", "Hello (Live)", "Hello [Live]"]) {
+  for (const title of [
+    "Hello - Remastered 2011",
+    "Hello (Live)",
+    "Hello [Live]",
+    "Hello (Live) - Remastered 2011",
+    "Hello (Live) [Remastered 2011]",
+  ]) {
     assert.equal(key(title), key("Hello"), title);
   }
+  assert.equal(key("[Opening] (Live) - Remastered"), key("[Opening]"));
+  assert.notEqual(key("[Opening] (Live) - Remastered"), key(""));
   assert.notEqual(key("Hello"), key("Hello", "Other Artist"));
 });
 
