@@ -1,0 +1,14 @@
+{
+  "name": "playlist-mixer-spotify",
+  "version": "2.0.0",
+  "description": "Spicetify extension that builds playlists and writes DJ-style transitions into Spotify's Mix",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.2" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "package": "node tools/package.mjs",
+    "test": "node --test"
+  }
+}
