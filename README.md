@@ -32,7 +32,7 @@ To remove it, double-click `Deinstallieren.cmd`. After a Spotify update, run `In
 - **New releases:** watches the artists of a playlist and suggests (or adds) songs that fit.
 - **Visualizer** with WebGL styles, lyrics and themes.
 
-The full guide is in [docs/ANLEITUNG.md](docs/ANLEITUNG.md) (German).
+Read the full guide in [English](docs/GUIDE.md) or [German](docs/ANLEITUNG.md).
 
 ## How the planner chooses a transition
 
