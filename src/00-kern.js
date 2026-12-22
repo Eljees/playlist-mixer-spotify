@@ -34,6 +34,12 @@
   const img = (u) => (u && u.startsWith("spotify:image:") ? "https://i.scdn.co/image/" + u.slice(14) : u || "");
   const idOf = (uri) => uri.split(":").pop();
   const clone = (o) => JSON.parse(JSON.stringify(o));
+  const songKey = (t) => {
+    const title = (t.name || "").trim().toLowerCase();
+    // Versionszusätze am Ende abtrennen, aber reine Klammertitel behalten.
+    const base = title.replace(/(?:\s+-\s+.+|\s*\([^()]*\)|\s*\[[^[\]]*\])$/, "").trimEnd();
+    return `${base || title}|${(t.artists?.[0]?.name || "").toLowerCase()}`;
+  };
 
   // bricht nach ms ab (Spotify antwortet direkt nach Änderungen manchmal sehr langsam)
   const withTimeout = (promise, ms) => Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error("Zeitüberschreitung")), ms))]);

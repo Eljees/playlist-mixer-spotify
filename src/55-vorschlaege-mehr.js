@@ -79,7 +79,6 @@
     return { cands: checked, genre, home: [...home] };
   }
 
-  const songKey = (t) => `${(t.name || "").toLowerCase().replace(/\s*[-(\[].*$/, "")}|${(t.artists?.[0]?.name || "").toLowerCase()}`;
   async function suggestForPlaylistMode(tracks, mode = "similar", n = 15) {
     if (mode === "similar") return suggestForPlaylist(tracks, n);
     const inPl = new Set(tracks.map((t) => t.uri));
