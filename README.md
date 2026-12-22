@@ -76,6 +76,10 @@ The files in `src/` are slices of one function, joined in file name order. Edit 
 
 `Playlist-Mixer.zip` aus dem [neuesten Release](https://github.com/clean09/playlist-mixer-spotify/releases/latest) laden, entpacken und `Installieren.cmd` doppelklicken. Du brauchst Windows, die Spotify-Desktop-Version von spotify.com (nicht aus dem Microsoft Store) und für gemixte Playlists Premium. Spicetify richtet das Skript auf Nachfrage selbst ein. Entfernen mit `Deinstallieren.cmd`.
 
+## Contribute
+
+New here? Pick a [good first issue](https://github.com/clean09/playlist-mixer-spotify/labels/good%20first%20issue) and read [CONTRIBUTING.md](CONTRIBUTING.md). Most tasks can be done and tested without Spotify.
+
 ## License
 
 [MIT](LICENSE)
